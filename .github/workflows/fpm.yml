@@ -142,6 +142,7 @@ jobs:
           FPM_CC: ${{ runner.os == 'Windows' && 'gcc' || steps.setup-fortran.outputs.cc }}
           MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
           SHARED: ${{ matrix.shared }}
+          COMPILER: ${{ matrix.compiler }}
         run: |
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             export PATH="$MSYS2_LOCATION/ucrt64/bin:$PATH"
@@ -149,13 +150,16 @@ jobs:
           FLAGS=""
           if [[ "$SHARED" == "true" ]]; then
             if [[ "$RUNNER_OS" == "Windows" ]]; then
-              FLAGS="--flag=-Wl,--export-all-symbols"
+              FLAGS="-Wl,--export-all-symbols"
             else
-              FLAGS="--flag=-fPIC"
+              FLAGS="-fPIC"
             fi
           fi
+          if [[ "$COMPILER" == "intel" ]]; then
+            FLAGS="$FLAGS -fp-model strict -no-ftz"
+          fi
           if [[ -n "$FLAGS" ]]; then
-            fpm build $FLAGS
+            fpm build --flag="$FLAGS"
           else
             fpm build
           fi
@@ -169,6 +173,7 @@ jobs:
           FPM_CC: ${{ runner.os == 'Windows' && 'gcc' || steps.setup-fortran.outputs.cc }}
           MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
           SHARED: ${{ matrix.shared }}
+          COMPILER: ${{ matrix.compiler }}
         run: |
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             export PATH="$MSYS2_LOCATION/ucrt64/bin:$PATH"
@@ -176,13 +181,16 @@ jobs:
           FLAGS=""
           if [[ "$SHARED" == "true" ]]; then
             if [[ "$RUNNER_OS" == "Windows" ]]; then
-              FLAGS="--flag=-Wl,--export-all-symbols"
+              FLAGS="-Wl,--export-all-symbols"
             else
-              FLAGS="--flag=-fPIC"
+              FLAGS="-fPIC"
             fi
           fi
+          if [[ "$COMPILER" == "intel" ]]; then
+            FLAGS="$FLAGS -fp-model strict -no-ftz"
+          fi
           if [[ -n "$FLAGS" ]]; then
-            fpm test $FLAGS
+            fpm test --flag="$FLAGS"
           else
             fpm test
           fi
