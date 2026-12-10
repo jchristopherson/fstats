@@ -56,7 +56,7 @@ set_source_files_properties(
 # Dependencies
 include(FetchContent)
 find_package(OpenMP REQUIRED COMPONENTS Fortran)
-find_package(linalg 3.0 QUIET)
+find_package(linalg 4.0 QUIET)
 find_package(collections 1.2.1 QUIET)
 find_package(fstring 1.1 QUIET)
 
