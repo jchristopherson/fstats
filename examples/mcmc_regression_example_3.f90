@@ -124,7 +124,7 @@ module data_container
         0.000186131d0])
 end module
 
-module mcmc_example
+module mcmc_example_3
     use iso_fortran_env
     use fstats
     implicit none
@@ -161,7 +161,7 @@ end subroutine
 
 end module
 
-module plotting_module
+module plotting_module_3
     use iso_fortran_env
     use fplot_core
     implicit none
@@ -292,8 +292,8 @@ end module
 program example
     use iso_fortran_env
     use fstats
-    use mcmc_example
-    use plotting_module
+    use mcmc_example_3
+    use plotting_module_3
     use data_container
     implicit none
 
